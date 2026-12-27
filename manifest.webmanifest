@@ -1,15 +1,27 @@
 {
+  "id": "./",
   "name": "Pa'O Weather",
   "short_name": "Pa'O Weather",
-  "description": "Local weather forecasts and farm outlook",
+  "description": "Local weather forecasts, weather maps and farm outlook.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#071426",
   "theme_color": "#081426",
+  "categories": ["weather", "utilities"],
   "icons": [
-    { "src": "./icons/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "./icons/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "./icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }
