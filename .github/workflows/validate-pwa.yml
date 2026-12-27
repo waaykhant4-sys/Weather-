@@ -2,7 +2,7 @@ name: Validate PWA
 
 on:
   push:
-    branches: [main, professional-v1]
+    branches: [main, professional-v1, field-ready-v2]
   pull_request:
     branches: [main]
 
