@@ -1,0 +1,39 @@
+name: Validate PWA
+
+on:
+  push:
+    branches: [main, professional-v1]
+  pull_request:
+    branches: [main]
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate inline JavaScript
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script>(.*?)</script>", html, flags=re.S)
+          if not scripts:
+              raise SystemExit("No inline application script found")
+          Path("/tmp/pao-weather-app.js").write_text(scripts[-1], encoding="utf-8")
+          PY
+          node --check /tmp/pao-weather-app.js
+      - name: Validate PWA manifest JSON
+        run: python3 -m json.tool manifest.webmanifest > /dev/null
+      - name: Verify required app shell files
+        run: |
+          test -f index.html
+          test -f sw.js
+          test -f manifest.webmanifest
+          test -f icons/icon-192.svg
+          test -f icons/icon-512.svg

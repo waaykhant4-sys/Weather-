@@ -1,70 +1,113 @@
 <!doctype html>
 <html lang="my">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#081426">
-  <meta name="description" content="Pa'O Weather — local weather forecasts and farm outlook.">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./icons/icon-192.svg">
-  <title>Pa'O Weather</title>
-  <style>
-    :root{color-scheme:dark;--bg:#071426;--panel:#10233b;--panel2:#142c48;--text:#eef6ff;--muted:#a9bbd0;--accent:#70d5ff;--line:#29415d}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b4c70 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-    button,input{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:520px;margin:auto;padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom))}
-    header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 14px}.brand{font-weight:800;font-size:20px;letter-spacing:.2px}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500}
-    .iconbtn,.tab{border:1px solid var(--line);background:#142943;border-radius:14px;padding:10px}.search{display:flex;gap:8px;margin:8px 0 16px}.search input{min-width:0;flex:1;background:#10233b;border:1px solid var(--line);border-radius:14px;padding:13px;color:var(--text);outline:none}.search button,.primary{border:0;border-radius:14px;background:var(--accent);color:#052039;font-weight:750;padding:0 15px}
-    .panel{background:linear-gradient(145deg,rgba(25,57,87,.96),rgba(13,31,52,.96));border:1px solid var(--line);border-radius:24px;padding:18px;margin:12px 0;box-shadow:0 14px 35px #0002}
-    .location{color:var(--muted);display:flex;justify-content:space-between;gap:8px}.temp{font-size:66px;font-weight:750;letter-spacing:-4px;line-height:1.2;margin:12px 0 0}.condition{font-size:18px}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.stat{background:#ffffff0a;border-radius:14px;padding:11px}.stat b{display:block;font-size:17px}.stat span{font-size:12px;color:var(--muted)}
-    h2{font-size:17px;margin:22px 2px 10px}.scroll{display:flex;gap:9px;overflow:auto;padding-bottom:5px}.hour,.day{flex:0 0 82px;text-align:center;background:#10233b;border:1px solid var(--line);border-radius:16px;padding:12px 8px}.hour b,.day b{display:block;margin-top:7px}.day{flex:1;min-width:64px}.weather-icon{font-size:25px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#10233b;border-radius:999px;padding:8px 12px;font-size:13px}.notice{font-size:12px;color:var(--muted);margin:10px 3px}.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#071426eF;border-top:1px solid var(--line);backdrop-filter:blur(16px);z-index:5}.tab{min-width:92px;text-align:center;font-size:12px}.tab.active{background:var(--accent);color:#052039;border-color:transparent}.hidden{display:none!important}.loading{opacity:.65}.error{color:#ffb5a9}.mapframe{width:100%;height:310px;border:0;border-radius:16px;background:#10233b}
-    @media(min-width:560px){.app{padding-top:20px}.tabs{position:static;background:transparent;border:0;padding:12px 0}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081426">
+<meta name="description" content="Pa'O Weather — local forecasts, weather maps and practical farm outlook.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-192.svg">
+<title>Pa'O Weather</title>
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#10233b;--panel2:#183550;--text:#eef6ff;--muted:#a9bbd0;--accent:#70d5ff;--line:#29415d;--good:#69d6a4;--warn:#ffd27a;--bad:#ff9e91}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b4c70 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{max-width:560px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 2px 16px;gap:12px}.brand{font-weight:800;font-size:21px;letter-spacing:.2px}.brand small{display:block;font-size:12px;color:var(--muted);font-weight:500}.iconbtn,.tab,.chip{border:1px solid var(--line);background:#142943;border-radius:16px;padding:10px 13px}.search{display:flex;gap:8px;margin:8px 0 14px}.search input{min-width:0;flex:1;background:#10233b;border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--text);outline:none}.search button,.primary{border:0;border-radius:16px;background:var(--accent);color:#052039;font-weight:750;padding:0 16px}
+.toolbar{display:flex;gap:8px;overflow:auto;padding:2px 0 8px;scrollbar-width:none}.toolbar::-webkit-scrollbar{display:none}.chip{white-space:nowrap;font-size:13px}.panel{background:linear-gradient(145deg,rgba(25,57,87,.96),rgba(13,31,52,.96));border:1px solid var(--line);border-radius:24px;padding:18px;margin:12px 0;box-shadow:0 14px 35px #0002}
+.location{color:var(--muted);display:flex;justify-content:space-between;gap:8px;align-items:center}.temp{font-size:68px;font-weight:780;letter-spacing:-4px;line-height:1.15;margin:14px 0 0}.condition{font-size:19px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}.stat{background:#ffffff0a;border-radius:16px;padding:12px;min-width:0}.stat b{display:block;font-size:19px;overflow-wrap:anywhere}.stat span{font-size:12px;color:var(--muted)}
+h2{font-size:18px;margin:22px 2px 10px}.scroll{display:flex;gap:9px;overflow:auto;padding-bottom:6px;scroll-snap-type:x proximity}.hour,.day{flex:0 0 94px;text-align:center;background:#10233b;border:1px solid var(--line);border-radius:17px;padding:12px 8px;scroll-snap-align:start}.hour b,.day b{display:block;margin-top:7px}.day{flex:1;min-width:66px}.weather-icon{font-size:25px}.muted,.notice{color:var(--muted)}.notice{font-size:12px;margin:12px 3px}.notice.error{color:var(--bad)}.notice.good{color:var(--good)}.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#071426ed;border-top:1px solid var(--line);backdrop-filter:blur(16px);z-index:5}.tab{min-width:0;width:min(30%,150px);text-align:center;font-size:12px}.tab.active{background:var(--accent);color:#052039;border-color:transparent}.hidden{display:none!important}.loading{opacity:.65;pointer-events:none}.mapframe{width:100%;height:310px;border:0;border-radius:16px;background:#10233b}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mini{background:#ffffff0a;border-radius:16px;padding:13px;min-width:0}.mini strong{display:block;font-size:19px}.mini small{color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.smallbtn{background:#142943;border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-size:12px}.saved-city{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.saved-city:last-child{border-bottom:0}.saved-city button{border:0;background:transparent;color:var(--accent);padding:6px}.empty{color:var(--muted);font-size:14px;padding:8px 0}.source{font-size:11px;color:var(--muted);margin-top:12px}
+@media(min-width:600px){.app{padding-top:24px}.tabs{position:static;background:transparent;border:0;padding:12px 0}.tab{width:130px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
 <div class="app">
-  <header><div class="brand">☁️ Pa'O Weather<small>ရာသီဥတု • Weather</small></div><button class="iconbtn" id="gps" aria-label="Use my location">⌖ GPS</button></header>
-  <div class="search"><input id="place" type="search" placeholder="မြို့အမည် ရှာရန် / Search city"><button id="searchBtn">ရှာမယ်</button></div>
-  <div class="toolbar" id="quickPlaces">
-    <button class="chip" data-lat="16.8661" data-lon="96.1951" data-name="Yangon">ရန်ကုန်</button>
-    <button class="chip" data-lat="21.9588" data-lon="96.0891" data-name="Mandalay">မန္တလေး</button>
-    <button class="chip" data-lat="19.7633" data-lon="96.0785" data-name="Naypyidaw">နေပြည်တော်</button>
-    <button class="chip" data-lat="13.7563" data-lon="100.5018" data-name="Bangkok">Bangkok</button>
-  </div>
-  <main id="home">
-    <section class="panel" id="current">
-      <div class="location"><span id="city">တည်နေရာ ရွေးချယ်ပါ</span><span id="updated">—</span></div>
-      <div class="temp" id="temp">--°</div><div class="condition" id="condition">ရာသီဥတုအချက်အလက် ရယူနေသည်…</div>
-      <div class="stats">
-        <div class="stat"><span>Feels like</span><b id="feels">--°</b></div>
-        <div class="stat"><span>Humidity</span><b id="humidity">--%</b></div>
-        <div class="stat"><span>Wind</span><b id="wind">-- km/h</b></div>
-      </div>
-    </section>
-    <h2>နာရီအလိုက် • Hourly</h2><div class="scroll" id="hourly"></div>
-    <h2>၇ ရက်ခန့်မှန်းချက် • 7-day forecast</h2><div class="scroll" id="daily"></div>
-    <section class="panel"><h2 style="margin:0 0 8px">စိုက်ပျိုးရေး အခြေအနေ • Farm outlook</h2><div id="farm" class="muted">မိုးရွာနိုင်ခြေနှင့် အပူချိန်အပေါ် အခြေခံသည့် အထွေထွေသုံးသပ်ချက်ကို ပြသပါမည်။</div><p class="notice">ဤအချက်အလက်သည် အထွေထွေခန့်မှန်းချက်သာဖြစ်ပြီး စိုက်ပျိုးရေးပညာရှင်၏ အကြံပြုချက်ကို အစားမထိုးပါ။</p></section>
-  </main>
-  <main id="radar" class="hidden"><section class="panel"><h2 style="margin-top:0">မိုးလေဝသမြေပုံ • Weather map</h2><p class="muted">မြေပုံသည် အင်တာနက်လိုအပ်ပြီး Windy ဝန်ဆောင်မှုမှ ဖော်ပြသည်။</p><iframe class="mapframe" title="Weather radar map" src="https://embed.windy.com/embed2.html?lat=19.7&lon=96.1&detailLat=19.7&detailLon=96.1&width=650&height=450&zoom=5&level=surface&overlay=rain&product=ecmwf&menu=&message=true"></iframe></section></main>
-  <main id="saved" class="hidden"><section class="panel"><h2 style="margin-top:0">အသုံးပြုပုံ</h2><p class="muted">မြို့တစ်မြို့ကို ရှာပါ သို့မဟုတ် GPS ကိုနှိပ်ပါ။ နောက်ဆုံးရယူထားသော ခန့်မှန်းချက်ကို အော့ဖ်လိုင်းအချိန်တွင် ပြန်ကြည့်နိုင်ပါသည်။</p><button class="chip" id="refresh">အချက်အလက် ပြန်လည်ရယူရန်</button></section></main>
-  <p class="notice" id="status" role="status">Open-Meteo မှ အခမဲ့ ရာသီဥတုဒေတာ ရယူသည်။</p>
+<header><div class="brand">☁️ Pa'O Weather<small>ရာသီဥတု • Weather</small></div><button class="iconbtn" id="gps" aria-label="Use my location">⌖ GPS</button></header>
+<div class="search"><input id="place" type="search" autocomplete="off" placeholder="မြို့အမည် ရှာရန် / Search city" aria-label="Search city"><button id="searchBtn">ရှာမယ်</button></div>
+<div class="toolbar" id="quickPlaces">
+<button class="chip" data-lat="16.8661" data-lon="96.1951" data-name="ရန်ကုန် · Yangon">ရန်ကုန်</button>
+<button class="chip" data-lat="21.9588" data-lon="96.0891" data-name="မန္တလေး · Mandalay">မန္တလေး</button>
+<button class="chip" data-lat="19.7633" data-lon="96.0785" data-name="နေပြည်တော် · Naypyidaw">နေပြည်တော်</button>
+<button class="chip" data-lat="13.7563" data-lon="100.5018" data-name="Bangkok">Bangkok</button>
+</div>
+<main id="home">
+<section class="panel" id="current">
+<div class="location"><span id="city">တည်နေရာ ရွေးချယ်ပါ</span><span id="updated">—</span></div>
+<div class="temp" id="temp">--°</div><div class="condition" id="condition">ရာသီဥတုအချက်အလက် ရယူနေသည်…</div>
+<div class="stats"><div class="stat"><span>Feels like</span><b id="feels">--°</b></div><div class="stat"><span>Humidity</span><b id="humidity">--%</b></div><div class="stat"><span>Wind</span><b id="wind">-- km/h</b></div></div>
+<div class="source" id="dataSource">Open-Meteo • Weather forecast</div>
+</section>
+<h2>နာရီအလိုက် • Hourly forecast</h2><div class="scroll" id="hourly"><div class="empty">ဒေတာ ရယူနေသည်…</div></div>
+<h2>၇ ရက်ခန့်မှန်းချက် • 7-day forecast</h2><div class="scroll" id="daily"><div class="empty">ဒေတာ ရယူနေသည်…</div></div>
+<section class="panel"><div class="section-head"><h2 style="margin:0 0 12px">နေရောင်ခြည် • Sun & UV</h2></div><div class="grid2"><div class="mini"><small>Sunrise · နေထွက်</small><strong id="sunrise">--:--</strong></div><div class="mini"><small>Sunset · နေဝင်</small><strong id="sunset">--:--</strong></div><div class="mini"><small>UV index</small><strong id="uv">--</strong></div><div class="mini"><small>မိုးရွာနိုင်ခြေ</small><strong id="rain">--%</strong></div></div></section>
+<section class="panel"><h2 style="margin:0 0 8px">လေထုအရည်အသွေး • Air quality</h2><div class="grid2"><div class="mini"><small>European AQI</small><strong id="aqi">--</strong><small id="aqiLabel">ဒေတာ ရယူနေသည်</small></div><div class="mini"><small>PM2.5</small><strong id="pm25">-- µg/m³</strong><small>လေထုအတွင်း အမှုန်အမွှား</small></div></div><p class="notice">လေထုအချက်အလက် မရရှိပါက ဤနေရာတွင် မပြသနိုင်ပါ။</p></section>
+<section class="panel"><h2 style="margin:0 0 8px">စိုက်ပျိုးရေး အခြေအနေ • Farm outlook</h2><div id="farm" class="muted">မိုးရွာနိုင်ခြေနှင့် အပူချိန်အပေါ် အခြေခံသည့် အထွေထွေသုံးသပ်ချက်ကို ပြသပါမည်။</div><p class="notice">ဤအချက်အလက်သည် အထွေထွေခန့်မှန်းချက်သာဖြစ်ပြီး စိုက်ပျိုးရေးပညာရှင်၏ အကြံပြုချက်ကို အစားမထိုးပါ။</p></section>
+</main>
+<main id="radar" class="hidden"><section class="panel"><h2 style="margin-top:0">မိုးလေဝသမြေပုံ • Weather map</h2><p class="muted">မြေပုံသည် အင်တာနက်လိုအပ်ပြီး Windy ဝန်ဆောင်မှုမှ ဖော်ပြသည်။</p><iframe class="mapframe" id="mapFrame" title="Weather radar map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></section></main>
+<main id="saved" class="hidden"><section class="panel"><div class="section-head"><h2 style="margin:0">သိမ်းထားသောမြို့များ • Saved cities</h2><button class="smallbtn" id="saveCity">လက်ရှိမြို့ သိမ်းမယ်</button></div><div id="savedCities" class="empty">သိမ်းထားသောမြို့ မရှိသေးပါ။</div></section><section class="panel"><h2 style="margin-top:0">အသုံးပြုပုံနှင့် အချက်အလက်</h2><p class="muted">မြို့တစ်မြို့ကို ရှာပါ သို့မဟုတ် GPS ကိုနှိပ်ပါ။ အင်တာနက်မရှိချိန်တွင် နောက်ဆုံးရယူထားသော ဒေတာကို ပြန်ကြည့်နိုင်ပါသည်။</p><button class="chip" id="refresh">↻ အချက်အလက် ပြန်လည်ရယူရန်</button><p class="notice">ရာသီဥတုဒေတာ: Open-Meteo။ မြေပုံ: Windy။ ခန့်မှန်းချက်များသည် ပြောင်းလဲနိုင်ပါသည်။</p></section></main>
+<p class="notice" id="status" role="status" aria-live="polite">Open-Meteo မှ အခမဲ့ ရာသီဥတုဒေတာ ရယူသည်။</p>
 </div>
 <nav class="tabs" aria-label="Main navigation"><button class="tab active" data-tab="home">☀️<br>မိုးလေဝသ</button><button class="tab" data-tab="radar">🗺️<br>မြေပုံ</button><button class="tab" data-tab="saved">🌱<br>အချက်အလက်</button></nav>
 <script>
-const $=id=>document.getElementById(id);let coords={lat:19.7633,lon:96.0785,name:"Naypyidaw"};
-const weatherText={0:"ကြည်လင်",1:"အများအားဖြင့် ကြည်လင်",2:"တိမ်အနည်းငယ်",3:"တိမ်ထူ",45:"မြူ",48:"မြူ",51:"မိုးဖွဲ",53:"မိုးဖွဲ",55:"မိုးဖွဲ",61:"မိုး",63:"မိုး",65:"မိုးသည်း",71:"နှင်း",80:"မိုးသည်း",81:"မိုးသည်း",82:"မိုးသည်း",95:"မိုးကြိုးမုန်တိုင်း"};
-const iconFor=c=>c===0?"☀️":c<=2?"🌤️":c===3?"☁️":c>=95?"⛈️":c>=61||c>=80?"🌧️":c>=45?"🌫️":"🌦️";
-function showStatus(s,bad=false){$("status").textContent=s;$("status").className="notice"+(bad?" error":"")}
-function render(data){const c=data.current; $("city").textContent=coords.name;$("temp").textContent=Math.round(c.temperature_2m)+"°";$("condition").textContent=weatherText[c.weather_code]||"ရာသီဥတု";$("feels").textContent=Math.round(c.apparent_temperature)+"°";$("humidity").textContent=c.relative_humidity_2m+"%";$("wind").textContent=Math.round(c.wind_speed_10m)+" km/h";$("updated").textContent=new Date(c.time).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
-$("hourly").innerHTML=data.hourly.time.slice(0,24).filter((_,i)=>i%2===0).map(t=>{const i=data.hourly.time.indexOf(t);return '<div class="hour"><span class="muted">'+new Date(t).toLocaleTimeString([],{hour:"numeric"})+'</span><div class="weather-icon">'+iconFor(data.hourly.weather_code[i])+'</div><b>'+Math.round(data.hourly.temperature_2m[i])+'°</b><span class="muted">'+data.hourly.precipitation_probability[i]+'% rain</span></div>'}).join("");
-$("daily").innerHTML=data.daily.time.map((t,i)=>'<div class="day"><span class="muted">'+new Date(t).toLocaleDateString([],{weekday:"short"})+'</span><div class="weather-icon">'+iconFor(data.daily.weather_code[i])+'</div><b>'+Math.round(data.daily.temperature_2m_max[i])+'°</b><span class="muted">'+Math.round(data.daily.temperature_2m_min[i])+'°</span></div>').join("");
-const rain=data.daily.precipitation_probability_max[0]||0;const max=data.daily.temperature_2m_max[0];$("farm").textContent=rain>=60?"မိုးရွာနိုင်ခြေ မြင့်သည်။ ရေစီးရေလာနှင့် လုပ်ငန်းခွင်အခြေအနေကို စောင့်ကြည့်ပါ။":max>=35?"အပူချိန်မြင့်နိုင်သည်။ ရေလောင်းချိန်နှင့် အပင်ရေဓာတ်ကို သတိပြုပါ။":"ယနေ့ မိုးရွာနိုင်ခြေ နည်းမှ အလယ်အလတ်ဖြစ်သည်။ ဒေသတွင်းအခြေအနေကိုလည်း စစ်ဆေးပါ။";
-localStorage.setItem("lastWeather",JSON.stringify({data,coords,at:Date.now()}))}
-async function loadWeather(){showStatus("ရာသီဥတုဒေတာ ရယူနေသည်…");$("current").classList.add("loading");try{const u=new URL("https://api.open-meteo.com/v1/forecast");u.search=new URLSearchParams({latitude:coords.lat,longitude:coords.lon,current:"temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m",hourly:"temperature_2m,precipitation_probability,weather_code",daily:"weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset",timezone:"auto",forecast_days:"7"});const res=await fetch(u);if(!res.ok)throw Error("Weather service unavailable");const data=await res.json();render(data);showStatus("နောက်ဆုံးဒေတာ • "+new Date().toLocaleString());}catch(e){const saved=localStorage.getItem("lastWeather");if(saved){const s=JSON.parse(saved);coords=s.coords;render(s.data);showStatus("အော့ဖ်လိုင်း — သိမ်းထားသော ဒေတာကို ပြသနေသည်။",true)}else showStatus("ဒေတာမရနိုင်ပါ။ အင်တာနက်ချိတ်ဆက်ပြီး ပြန်စမ်းပါ။",true)}finally{$("current").classList.remove("loading")}}
-async function searchCity(){const q=$("place").value.trim();if(!q)return;showStatus("မြို့အမည် ရှာနေသည်…");try{const u=new URL("https://geocoding-api.open-meteo.com/v1/search");u.search=new URLSearchParams({name:q,count:"1",language:"en",format:"json"});const r=await fetch(u);const d=await r.json();if(!d.results?.length)throw Error("City not found");const p=d.results[0];coords={lat:p.latitude,lon:p.longitude,name:[p.name,p.country].filter(Boolean).join(", ")};loadWeather()}catch(e){showStatus("မြို့အမည် မတွေ့ပါ။ ပြန်စစ်ဆေးပါ။",true)}}
-$("searchBtn").onclick=searchCity;$("place").addEventListener("keydown",e=>{if(e.key==="Enter")searchCity()});$("gps").onclick=()=>{if(!navigator.geolocation){showStatus("ဤစက်တွင် GPS မရနိုင်ပါ။",true);return}showStatus("တည်နေရာ ရယူနေသည်…");navigator.geolocation.getCurrentPosition(p=>{coords={lat:p.coords.latitude,lon:p.coords.longitude,name:"My location"};loadWeather()},()=>showStatus("တည်နေရာခွင့်ပြုချက် မရပါ။",true),{enableHighAccuracy:true,timeout:12000})};
-document.querySelectorAll("[data-lat]").forEach(b=>b.onclick=()=>{coords={lat:+b.dataset.lat,lon:+b.dataset.lon,name:b.dataset.name};loadWeather()});
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["home","radar","saved"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab))});$("refresh").onclick=loadWeather;
-if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./sw.js").catch(()=>{});loadWeather();
+"use strict";
+const $=id=>document.getElementById(id);
+const CACHE_KEY="pao-weather-cache-v2", SAVED_KEY="pao-weather-cities-v1";
+let coords={lat:19.7633,lon:96.0785,name:"နေပြည်တော် · Naypyidaw"}, requestId=0, activeController=null, latestData=null;
+const weatherText={0:"ကြည်လင်",1:"အများအားဖြင့် ကြည်လင်",2:"တိမ်အနည်းငယ်",3:"တိမ်ထူ",45:"မြူ",48:"မြူခဲ",51:"မိုးဖွဲ",53:"မိုးဖွဲ",55:"မိုးဖွဲ",56:"မိုးဖွဲ",57:"မိုးဖွဲ",61:"မိုးအနည်းငယ်",63:"မိုး",65:"မိုးသည်း",66:"မိုးဖွဲအေး",67:"မိုးသည်းအေး",71:"နှင်း",73:"နှင်း",75:"နှင်းသည်း",77:"မိုးသီးငယ်",80:"မိုးပြတ်",81:"မိုးသည်း",82:"မိုးသည်းထန်",85:"နှင်းကျ",86:"နှင်းသည်း",95:"မိုးကြိုးမုန်တိုင်း",96:"မိုးကြိုးနှင့် မိုးသီး",99:"မိုးကြိုးနှင့် မိုးသီး"};
+function iconFor(c){if(c===0)return"☀️";if(c<=2)return"🌤️";if(c===3)return"☁️";if(c===45||c===48)return"🌫️";if(c>=95)return"⛈️";if(c>=71&&c<=86)return"🌨️";if(c>=61||c>=80)return"🌧️";if(c>=51)return"🌦️";return"☁️"}
+function setStatus(message,type=""){const el=$("status");el.textContent=message;el.className="notice"+(type?" "+type:"")}
+function safeTime(value,opts){if(!value)return"--";return new Date(value).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",...opts})}
+function localHourKey(value){return String(value).slice(0,13)}
+function render(data,stamp,{offline=false}={}){
+ latestData=data;const c=data.current;const currentTime=new Date(c.time).getTime();
+ $("city").textContent=coords.name;$("temp").textContent=Math.round(c.temperature_2m)+"°";$("condition").textContent=(weatherText[c.weather_code]||"ရာသီဥတု")+" "+iconFor(c.weather_code);$("feels").textContent=Math.round(c.apparent_temperature)+"°";$("humidity").textContent=c.relative_humidity_2m+"%";$("wind").textContent=Math.round(c.wind_speed_10m)+" km/h";$("updated").textContent=safeTime(c.time);$("dataSource").textContent=(offline?"Offline • သိမ်းထားသောဒေတာ":"Open-Meteo • "+(data.timezone||"Local time"));
+ const start=Math.max(0,data.hourly.time.findIndex(t=>new Date(t).getTime()>=currentTime-30*60*1000));
+ const hourly=data.hourly.time.map((t,i)=>({t,i})).filter(x=>x.i>=start).slice(0,24).filter((x,n)=>n===0||n%2===0);
+ $("hourly").innerHTML=hourly.map(({t,i})=>'<div class="hour"><span class="muted">'+(i===start?"ယခု":safeTime(t))+'</span><div class="weather-icon">'+iconFor(data.hourly.weather_code[i])+'</div><b>'+Math.round(data.hourly.temperature_2m[i])+'°</b><span class="muted">'+(data.hourly.precipitation_probability[i]??"--")+'% မိုး</span></div>').join("")||'<div class="empty">နာရီအလိုက်ဒေတာ မရရှိပါ။</div>';
+ $("daily").innerHTML=data.daily.time.map((t,i)=>'<div class="day"><span class="muted">'+(i===0?"ယနေ့":new Date(t+"T12:00:00").toLocaleDateString([],{weekday:"short"}))+'</span><div class="weather-icon">'+iconFor(data.daily.weather_code[i])+'</div><b>'+Math.round(data.daily.temperature_2m_max[i])+'°</b><span class="muted">'+Math.round(data.daily.temperature_2m_min[i])+'°</span><span class="muted">'+(data.daily.precipitation_probability_max[i]??"--")+'% မိုး</span></div>').join("");
+ $("sunrise").textContent=safeTime(data.daily.sunrise?.[0]);$("sunset").textContent=safeTime(data.daily.sunset?.[0]);$("uv").textContent=data.daily.uv_index_max?.[0]===undefined?"--":Number(data.daily.uv_index_max[0]).toFixed(1);const rain=data.daily.precipitation_probability_max?.[0]??0;$("rain").textContent=rain+"%";
+ const max=data.daily.temperature_2m_max?.[0]??0;let farm="ယနေ့ မိုးရွာနိုင်ခြေနှင့် အပူချိန်ကို ပုံမှန်စောင့်ကြည့်ပါ။";
+ if(rain>=60)farm="မိုးရွာနိုင်ခြေ မြင့်သည်။ ရေစီးရေလာ၊ ရေကြီးနိုင်ခြေနှင့် လုပ်ငန်းခွင်အခြေအနေကို စောင့်ကြည့်ပါ။";
+ else if(max>=35)farm="အပူချိန်မြင့်နိုင်သည်။ အပင်ရေဓာတ်နှင့် ရေလောင်းချိန်ကို သတိပြုပါ။";
+ else if(rain<=20&&max>=30)farm="မိုးရွာနိုင်ခြေ နည်းပြီး ပူနိုင်သည်။ မြေဆီလွှာစိုထိုင်းဆကို စစ်ဆေးပါ။";
+ $("farm").textContent=farm;
+ $("mapFrame").src="https://embed.windy.com/embed2.html?lat="+encodeURIComponent(coords.lat)+"&lon="+encodeURIComponent(coords.lon)+"&detailLat="+encodeURIComponent(coords.lat)+"&detailLon="+encodeURIComponent(coords.lon)+"&width=650&height=450&zoom=6&level=surface&overlay=rain&product=ecmwf&menu=&message=true";
+ try{localStorage.setItem(CACHE_KEY,JSON.stringify({data,coords,at:Date.now()}))}catch(e){}
+}
+async function loadAirQuality(lat,lon,signal){
+ try{const u=new URL("https://air-quality-api.open-meteo.com/v1/air-quality");u.search=new URLSearchParams({latitude:lat,longitude:lon,current:"european_aqi,pm2_5",timezone:"auto"});const r=await fetch(u,{signal});if(!r.ok)throw Error("Air quality unavailable");const d=await r.json();const a=d.current?.european_aqi,p=d.current?.pm2_5;$("aqi").textContent=a==null?"--":Math.round(a);$("pm25").textContent=p==null?"-- µg/m³":Number(p).toFixed(1)+" µg/m³";$("aqiLabel").textContent=a==null?"ဒေတာ မရရှိပါ":a<=20?"ကောင်း":a<=40?"လက်ခံနိုင်":a<=60?"အလယ်အလတ်":a<=80?"မကောင်း":a<=100?"အလွန်မကောင်း":"အန္တရာယ်ရှိ"}
+ catch(e){if(e.name!=="AbortError"){$("aqi").textContent="--";$("pm25").textContent="-- µg/m³";$("aqiLabel").textContent="လက်ရှိ မရရှိနိုင်ပါ"}}
+}
+async function loadWeather(){
+ const id=++requestId;if(activeController)activeController.abort();activeController=new AbortController();const signal=activeController.signal;
+ setStatus("ရာသီဥတုဒေတာ ရယူနေသည်…");$("current").classList.add("loading");
+ try{
+  const u=new URL("https://api.open-meteo.com/v1/forecast");u.search=new URLSearchParams({latitude:coords.lat,longitude:coords.lon,current:"temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m",hourly:"temperature_2m,precipitation_probability,weather_code",daily:"weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max",timezone:"auto",forecast_days:"7"});
+  const res=await fetch(u,{signal});if(!res.ok)throw Error("Weather service unavailable");const data=await res.json();if(id!==requestId)return;if(!data.current||!data.hourly||!data.daily)throw Error("Incomplete weather data");
+  render(data,Date.now());setStatus("နောက်ဆုံးရဒေတာ • "+new Date().toLocaleString(),"good");loadAirQuality(coords.lat,coords.lon,signal);
+ }catch(e){if(e.name==="AbortError")return;try{const saved=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");if(saved?.data){coords=saved.coords;render(saved.data,saved.at,{offline:true});setStatus("အင်တာနက်မရပါ — "+new Date(saved.at).toLocaleString()+" က သိမ်းထားသောဒေတာကို ပြသနေသည်။","error")}else setStatus("ဒေတာမရနိုင်ပါ။ အင်တာနက်ချိတ်ဆက်ပြီး ပြန်စမ်းပါ။","error")}catch(_){setStatus("ဒေတာမရနိုင်ပါ။ ပြန်လည်စမ်းသပ်ပါ။","error")}}
+ finally{if(id===requestId)$("current").classList.remove("loading")}
+}
+async function searchCity(){
+ const q=$("place").value.trim();if(!q)return;setStatus("မြို့အမည် ရှာနေသည်…");
+ try{const u=new URL("https://geocoding-api.open-meteo.com/v1/search");u.search=new URLSearchParams({name:q,count:"8",language:"en",format:"json"});const r=await fetch(u);if(!r.ok)throw Error("Search unavailable");const d=await r.json();if(!d.results?.length)throw Error("City not found");const p=d.results[0];coords={lat:p.latitude,lon:p.longitude,name:[p.name,p.admin1,p.country].filter(Boolean).join(", ")};$("place").value="";loadWeather();switchTab("home")}
+ catch(e){setStatus("မြို့အမည် မတွေ့ပါ သို့မဟုတ် ရှာဖွေရေးဝန်ဆောင်မှု မရနိုင်ပါ။","error")}
+}
+function switchTab(tab){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));["home","radar","saved"].forEach(id=>$(id).classList.toggle("hidden",id!==tab));if(tab==="saved")renderSaved()}
+function getSaved(){try{return JSON.parse(localStorage.getItem(SAVED_KEY)||"[]")}catch(e){return[]}}
+function renderSaved(){const items=getSaved();$("savedCities").innerHTML=items.length?items.map((p,i)=>'<div class="saved-city"><button data-load-saved="'+i+'">'+p.name+'</button><button data-remove-saved="'+i+'" aria-label="Remove saved city">ဖယ်ရှား</button></div>').join(""):'<div class="empty">သိမ်းထားသောမြို့ မရှိသေးပါ။</div>'}
+$("savedCities").addEventListener("click",e=>{const load=e.target.closest("[data-load-saved]");const remove=e.target.closest("[data-remove-saved]");if(load){const p=getSaved()[Number(load.dataset.loadSaved)];if(p){coords=p;loadWeather();switchTab("home")}}if(remove){const a=getSaved();a.splice(Number(remove.dataset.removeSaved),1);localStorage.setItem(SAVED_KEY,JSON.stringify(a));renderSaved()}});
+$("saveCity").onclick=()=>{const a=getSaved();if(!a.some(p=>p.name===coords.name&&Math.abs(p.lat-coords.lat)<.01&&Math.abs(p.lon-coords.lon)<.01)){a.push(coords);localStorage.setItem(SAVED_KEY,JSON.stringify(a));renderSaved();setStatus("မြို့ကို သိမ်းဆည်းပြီးပါပြီ။","good")}else setStatus("ဤမြို့ကို သိမ်းထားပြီးဖြစ်သည်။")};
+$("searchBtn").onclick=searchCity;$("place").addEventListener("keydown",e=>{if(e.key==="Enter")searchCity()});
+$("gps").onclick=()=>{if(!navigator.geolocation){setStatus("ဤစက်တွင် GPS မရနိုင်ပါ။","error");return}setStatus("တည်နေရာ ရယူနေသည်…");navigator.geolocation.getCurrentPosition(p=>{coords={lat:p.coords.latitude,lon:p.coords.longitude,name:"ကျွန်ုပ်၏တည်နေရာ · My location"};loadWeather()},e=>setStatus(e.code===1?"တည်နေရာခွင့်ပြုချက် မရပါ။ iPhone Settings မှ Location ခွင့်ပြုပါ။":"GPS တည်နေရာ မရနိုင်ပါ။ မြို့အမည်ဖြင့် ရှာကြည့်ပါ။","error"),{enableHighAccuracy:true,timeout:15000,maximumAge:300000})};
+document.querySelectorAll("[data-lat]").forEach(b=>b.onclick=()=>{coords={lat:Number(b.dataset.lat),lon:Number(b.dataset.lon),name:b.dataset.name};loadWeather()});
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$("refresh").onclick=loadWeather;
+if("serviceWorker"in navigator&&location.protocol!=="file:")window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+try{const saved=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");if(saved?.data){coords=saved.coords;render(saved.data,saved.at,{offline:true});setStatus("သိမ်းထားသော နောက်ဆုံးဒေတာကို ပြသနေသည်။")} }catch(e){}
+loadWeather();
 </script>
 </body></html>
